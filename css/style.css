@@ -1,0 +1,431 @@
+body {
+    font-family:
+        "Pretendard Variable",
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        system-ui,
+        Roboto,
+        "Helvetica Neue",
+        "Segoe UI",
+        "Apple SD Gothic Neo",
+        "Noto Sans KR",
+        "Malgun Gothic",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        sans-serif;
+    color: #333;
+    line-height: 1;
+}
+
+.blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* 전체 1920px 대응 */
+    z-index: 999;
+}
+
+.header .hd_wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1920px;
+    /* 디자인 기준 폭 */
+    height: 120px;
+    margin: 0 auto;
+}
+
+/* 1. 로고: 375px 지점 시작 */
+.header h1 {
+    position: absolute;
+    left: 375px;
+    top: 19px;
+    /* 요청하신 상단 여백 */
+}
+
+.header h1 img {
+    display: block;
+    height: 75px;
+}
+
+/* 2. GNB: 707px 시작 ~ 1280px 끝 */
+.header .gnb {
+    position: absolute;
+    /* 가이드 수치 반영 */
+    left: 707px;
+    width: 573px;
+    /* 1280px(끝) - 707px(시작) = 573px */
+    top: 58px;
+    /* 메뉴 상단 여백 */
+}
+
+.header .gnb>ul {
+    display: flex;
+    /* 메뉴 항목들을 573px 안에서 양 끝으로 정렬 (1280 끝지점 맞추기) */
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.header .gnb>ul>li {
+    position: relative;
+}
+
+.header .gnb>ul>li>a {
+    display: block;
+    color: #fff;
+    /* 흰색 유지 */
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1;
+    /* margin/padding 계산을 위해 1로 설정 */
+}
+
+/* 3. 하위 메뉴 (디자인 유지) */
+.header .gnb>ul>li ul {
+    position: absolute;
+    top: 40px;
+    /* 메인 메뉴 텍스트 아래에 위치 */
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.header .gnb>ul>li:hover ul {
+    display: block;
+}
+
+.header .gnb>ul>li ul a {
+    display: block;
+    color: #fff;
+    white-space: nowrap;
+    line-height: 40px;
+    padding: 0 40px;
+    font-size: 14px;
+}
+
+.header .gnb>ul>li ul li~li a {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.header .util {
+    position: absolute;
+    left: 1525px;
+    /* 가로 시작점 */
+    top: 52px;
+    /* 세로 시작점 */
+    width: 24px;
+    /* 1545(끝) - 1527(시작) 수치에 맞춤 */
+    height: 24px;
+    /* 76(끝) - 52(시작) 수치에 맞춤 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.header .util a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.header .util img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 이미지 비율 유지하며 24px 박스에 꽉 채움 */
+    object-fit: contain;
+    filter: invert(100%) brightness(200%);
+}
+
+.main_visual {}
+
+.main_visual .main_visual_slide {}
+
+.main_visual .main_visual_slide .itm {
+    position: relative;
+    height: 100vh;
+}
+
+.main_visual .main_visual_slide .itm::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 0;
+    background: #000;
+    opacity: 0.4;
+}
+
+.main_visual .main_visual_slide .itm01 {
+    background: url(../images/img\ 05.png) no-repeat center center/cover;
+}
+
+.main_visual .main_visual_slide .itm02 {
+    background: url(../images/img\ 07.png) no-repeat center center/cover;
+}
+
+.main_visual .main_visual_slide .itm03 {
+    background: url(../images/img\ 08.png) no-repeat center center/cover;
+}
+
+.main_visual .main_visual_slide .itm .slg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.main_visual .main_visual_slide .itm .slg strong {
+    display: block;
+    font-size: 80px;
+    font-weight: 800;
+    text-align: center;
+    color: #fff;
+}
+
+.main_visual .main_visual_slide .itm .slg p {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    color: #fff;
+}
+
+.main_visual .arrows {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 48px);
+}
+
+.main_visual .arrows button {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+
+    width: 120px;
+    height: 120px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    cursor: pointer;
+}
+
+.main_visual .arrows button .icon {
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    stroke-width: 1px;
+}
+
+.main_visual .arrows .prev {
+    left: 0;
+}
+
+.main_visual .arrows .next {
+    right: 0;
+}
+
+.main_visual .page {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    z-index: 4;
+    transform: translate(-50%, 0);
+
+    width: auto;
+}
+
+.main_visual .page span {
+    width: 40px;
+    height: 4px;
+    opacity: 1;
+    border-radius: 0;
+
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.main_visual .page span.swiper-pagination-bullet-active {
+    background: hwb(9 28% 0%);
+}
+
+.main_info {
+    padding: 96px 0;
+}
+
+.main_info .title {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.main_info .title h2 {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.main_info .title p {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.main_info .inner {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    /* 각 세트(한 쌍) 사이의 간격 */
+}
+
+/* 이미지 + 텍스트 한 쌍 설정 */
+.main_info .item {
+    display: flex;
+    align-items: center;
+    /* 세로 중앙 정렬 */
+    gap: 50px;
+    /* 이미지와 텍스트 사이 간격 */
+}
+
+/* 두 번째 아이템 방향 반전 (지그재그) */
+.main_info .item.reverse {
+    flex-direction: row-reverse;
+}
+
+/* 이미지 박스 설정 */
+.main_info .img_box {
+    flex: 1;
+    /* 가로 공간 절반 차지 */
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.main_info .img_box img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    /* 이미지 높이 고정 */
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+/* 텍스트 박스 설정 */
+.main_info .txt_box {
+    flex: 1;
+    /* 가로 공간 절반 차지 */
+}
+
+.main_info .txt_box h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.main_info .txt_box p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666;
+}
+
+
+.main_info .item:hover img {
+    transform: scale(1.1);
+}
+
+
+.main_banner {
+    position: relative;
+    background: url(../images/img04.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 344px;
+    overflow: hidden;
+}
+
+.main_banner .slg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    max-width: 1440px;
+    width: 100%;
+
+    text-align: center;
+}
+
+.main_banner .slg h2 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.main_banner .slg p {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #fff;
+}
+
+.footer {
+    width: 100%;
+    height: 200px;
+    /* 전체 높이 고정 */
+    background-color: #fff;
+    /* 배경색은 피그마에 맞춰 변경 */
+    box-sizing: border-box;
+    /* 패딩이 높이에 포함되도록 설정 */
+    padding: 80px 0;
+    /* 상하 80px 여백 강제 고정 */
+}
+
+.footer .inner {
+    width: 1200px;
+    /* 피그마 그리드 너비 */
+    margin: 0 auto;
+    height: 100%;
+    /* 부모 패딩 제외한 나머지 공간 활용 */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* 80px 패딩 사이의 남는 공간 양끝 배치 */
+}
+
+.footer .inner strong,
+.footer .inner p {
+    display: block;
+    /* 한 줄씩 차지하도록 */
+    font-size: 16px;
+    font-weight: 400;
+    /* strong의 기본 굵기를 400으로 덮어씀 */
+    line-height: 1;
+    /* 텍스트 자체 높이 최소화 */
+    color: #000000;
+}
